@@ -1,0 +1,29 @@
+{
+  "private": true,
+  "name": "glowing-memory",
+  "version": "0.0.0",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "scripts": {
+    "build": "node --experimental-strip-types ./tools/build.ts --minify",
+    "deploy": "npm run build && devvit upload",
+    "dev": "devvit playtest",
+    "login": "devvit login",
+    "launch": "npm run build && npm run deploy && devvit publish",
+    "type-check": "tsc --build"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "dependencies": {
+    "@devvit/web": "0.12.19",
+    "@hono/node-server": "^2.0.0",
+    "anthelpers": "^0.2.1",
+    "datetime_global": "^0.8.5",
+    "hono": "^4.12.14"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2",
+    "typescript": "5.8.3"
+  }
+}
